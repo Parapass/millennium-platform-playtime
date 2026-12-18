@@ -1,0 +1,7 @@
+node_modules/
+.millennium/
+*.star
+*.log
+.DS_Store
+.millennium/lsp/
+.luarc.json
