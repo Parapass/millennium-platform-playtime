@@ -26,20 +26,34 @@ async function refresh(force=false){
  try{
    const service=findModuleExport(x=>typeof x?.GetOwnedGames==='function' && typeof x?.GetProfileItemsOwned==='function')
    if(!service){status='Steam player service unavailable. Retrying…';return}
-   const response=await service.GetOwnedGames(connection().GetServiceTransport(),{
-     steamid:id,include_played_free_games:true,skip_unvetted_apps:false
-   })
+   const transport=connection().GetServiceTransport()
+   // A borrowed game can have play history without an owned license.
+   const [owned,history]=await Promise.allSettled([
+     service.GetOwnedGames(transport,{
+       steamid:id,include_played_free_games:true,skip_unvetted_apps:false
+     }),
+     Promise.resolve().then(()=>service.ClientGetLastPlayedTimes(transport,{min_last_played:0}))
+   ])
    if(stopped || account()!==id || owner!==id) return
-   if(response.GetEResult()!==1) throw Error()
    const rows:Rows={}
-   for(const g of response.Body().games()){
-     rows[g.appid()]=['windows_','mac_','linux_'].map(os=>{
-       const n=g['playtime_'+os+'forever']?.()
-       return Number.isFinite(n)?n:null
-     })
+   let sources=0
+   for(const result of [owned,history]){
+     if(result.status!=='fulfilled' || result.value.GetEResult()!==1) continue
+     sources++
+     for(const g of result.value.Body().games()){
+       const app=g.appid()
+       if(rows[app]?.some(n=>n!=null && n>0)) continue
+       const minutes=['windows_','mac_','linux_'].map(os=>{
+         const n=g['playtime_'+os+'forever']?.()
+         return Number.isFinite(n)?n:null
+       })
+       if(!rows[app] || minutes.some(n=>n!=null && n>0)) rows[app]=minutes
+     }
    }
-   data=rows
-   status=Object.keys(rows).length+' games loaded · '+new Date().toLocaleTimeString()
+   if(!sources) throw Error()
+   data=sources===2 ? rows : {...data,...rows}
+   status=Object.keys(data).length+' games loaded · '+new Date().toLocaleTimeString()
+   if(sources<2) status+=' · Partial library data'
    next=Date.now()+600000
  }catch{status='Steam library request failed. Retrying in 30 seconds.'}
  finally{busy=false}
