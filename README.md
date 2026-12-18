@@ -1,6 +1,6 @@
 # Platform Playtime
 
-Hover over **Play Time** on a game's Steam Library page to see how much time you spent on Windows, macOS, and Linux. This [Millennium](https://steambrew.app/) plugin shows the breakdown directly below the hours.
+See how much time you spent playing Steam games on Windows, macOS, and Linux when hovering over the playtime of a game.
 
 | Platform | Example playtime |
 | --- | ---: |
