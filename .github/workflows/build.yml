@@ -9,6 +9,8 @@ permissions:
 
 jobs:
   build:
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -22,8 +24,22 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build -- --release
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Platform-Playtime
-          path: local.platform.playtime.star
-          if-no-files-found: error
+      - name: Publish a new plugin version
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          file=local.platform.playtime.star
+          test -s "$file"
+          version=$(python3 -c 'import tomllib; print(tomllib.load(open("millennium.toml", "rb"))["plugin"]["version"])')
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          tag="v$version"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag already exists."
+            exit 0
+          fi
+          gh release create "$tag" "$file" \
+            --target "$GITHUB_SHA" \
+            --title "Platform Playtime $tag" \
+            --notes 'Download local.platform.playtime.star below and copy it into your Millennium plugins folder. Restart Steam to load the plugin.'

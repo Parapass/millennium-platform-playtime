@@ -11,8 +11,8 @@ See how much time you spent playing Steam games on Windows, macOS, and Linux whe
 ## Installation
 
 1. Install Millennium.
-2. Sign in to GitHub and open [Build plugin](https://github.com/Parapass/millennium-platform-playtime/actions/workflows/build.yml). Select the latest successful run on `main` and download **Platform-Playtime** under **Artifacts**.
-3. Extract the ZIP and copy `local.platform.playtime.star` into the folder below. To update, replace the existing file.
+2. [Download the latest `.star` file](https://github.com/Parapass/millennium-platform-playtime/releases/latest/download/local.platform.playtime.star).
+3. Copy `local.platform.playtime.star` into the folder below. To update, replace the existing file.
 4. Restart Steam and enable **Platform Playtime** in Millennium's plugin settings.
 
 | System | Plugin folder |
@@ -38,7 +38,7 @@ npm run build -- --release
 
 The test checks TypeScript and simulates hovering over a game in the Library. Starlight writes `local.platform.playtime.star` to the repository root. It may reload the plugin if Steam is running locally.
 
-GitHub Actions runs these steps on pushes, pull requests, and manual runs. Each successful run saves the compiled plugin as a downloadable artifact.
+GitHub Actions runs these steps on pushes, pull requests, and manual runs. On `main`, a successful build publishes a [GitHub Release](https://github.com/Parapass/millennium-platform-playtime/releases) for each new version in `millennium.toml`. Update the version in the manifest and npm files before shipping a new build. Existing releases are left intact.
 
 ## License
 
