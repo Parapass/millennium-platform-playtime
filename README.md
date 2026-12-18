@@ -10,7 +10,7 @@ See how much time you spent playing Steam games on Windows, macOS, and Linux whe
 
 ## Installation
 
-1. Install Millennium with support for `.star` plugins.
+1. Install Millennium.
 2. Sign in to GitHub and open [Build plugin](https://github.com/Parapass/millennium-platform-playtime/actions/workflows/build.yml). Select the latest successful run on `main` and download **Platform-Playtime** under **Artifacts**.
 3. Extract the ZIP and copy `local.platform.playtime.star` into the folder below. To update, replace the existing file.
 4. Restart Steam and enable **Platform Playtime** in Millennium's plugin settings.
