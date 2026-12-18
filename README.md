@@ -2,11 +2,7 @@
 
 See how much time you spent playing Steam games on Windows, macOS, and Linux when hovering over the playtime of a game.
 
-| Platform | Example playtime |
-| --- | ---: |
-| Windows | 9 h 24 min |
-| macOS | 0 min |
-| Linux | 1 h 5 min |
+<img width="625" height="137" alt="image" src="https://github.com/user-attachments/assets/e3f59be5-21d9-45cf-801b-60c5d82a0efa" />
 
 ## Installation
 
